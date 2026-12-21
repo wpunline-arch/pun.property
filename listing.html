@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pun Property</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      padding: 20px 30px;
+      font-weight: 600;
+      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 14px;
+    }
+
+    .hero img {
+      width: 100%;
+    }
+
+    .content {
+      padding: 25px 30px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      color: gray;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 30px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .details div {
+      margin: 8px 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    .map {
+      margin: 20px;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .footer {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <span>🏠 PUN PROPERTY</span>
+    <a href="index.html">ดูการส่งมอบแบบเลื่อนหน้า</a>
+  </div>
+
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="บ้านหรู">
+  </div>
+
+  <div class="content">
+    <div>
+      <div class="title">ขายบ้านหรู สุขุมวิท</div>
+      <div class="subtitle">ใกล้ BTS เอกมัย</div>
+      <div class="price">15.9 ล้านบาท</div>
+
+      <div class="details">
+        <div>🛏️ 3 ห้องนอน</div>
+        <div>🛁 4 ห้องน้ำ</div>
+        <div>📍 60 ตารางวา</div>
+        <div>📐 320 ตร.ม.</div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c" alt="ห้องนั่งเล่น">
+      <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e" alt="ห้องครัว">
+    </div>
+  </div>
+
+  <div class="map">
+    <iframe
+      title="แผนที่เอกมัย"
+      src="https://maps.google.com/maps?q=Ekkamai%20Bangkok&t=&z=15&output=embed">
+    </iframe>
+  </div>
+
+  <div class="footer">
+    <div>💬 @punproperty</div>
+    <div>📞 095-XXX-XXX</div>
+  </div>
+
+</div>
+
+</body>
+</html>

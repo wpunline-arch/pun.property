@@ -3,145 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pun Property</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Prompt', sans-serif;
-    }
-
-    body {
-      background: #f5f5f5;
-      display: flex;
-      justify-content: center;
-      padding: 30px;
-    }
-
-    .container {
-      max-width: 900px;
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
-
-    .header {
-      padding: 20px 30px;
-      font-weight: 600;
-      font-size: 20px;
-    }
-
-    .hero img {
-      width: 100%;
-    }
-
-    .content {
-      padding: 25px 30px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
-    }
-
-    .title {
-      font-size: 26px;
-      font-weight: 600;
-    }
-
-    .subtitle {
-      color: gray;
-      margin-bottom: 15px;
-    }
-
-    .price {
-      font-size: 30px;
-      margin: 15px 0;
-      font-weight: bold;
-    }
-
-    .details div {
-      margin: 8px 0;
-    }
-
-    .gallery img {
-      width: 100%;
-      margin-bottom: 10px;
-      border-radius: 8px;
-    }
-
-    .map {
-      margin: 20px;
-    }
-
-    .map iframe {
-      width: 100%;
-      height: 300px;
-      border-radius: 10px;
-      border: none;
-    }
-
-    .footer {
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #eee;
-    }
-
-    @media (max-width: 768px) {
-      .content {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>Pun Property — การส่งมอบแบบเลื่อนหน้า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/journey.css">
 </head>
-
 <body>
+  <header class="top">
+    <a class="brand" href="index.html">PUN PROPERTY</a>
+    <div class="meta">
+      <span>เลื่อนเพื่อควบคุม</span>
+      <a class="pill" href="listing.html">ดูประกาศบ้าน</a>
+    </div>
+  </header>
 
-<div class="container">
+  <section class="intro">
+    <p class="kicker">SCROLL STUDY / ORIGINAL BUILD</p>
+    <h1>ทุกขั้น<br><span>ของการส่งมอบ</span></h1>
+    <p class="lead">เลื่อนหน้าเพื่อยก วาง และส่งมอบ ฉากถูกปักไว้กับจอ ส่วนการเลื่อนเป็นตัวเดินเรื่อง ภาพวาดขึ้นใหม่ทั้งหมด ไม่ได้ใช้ไฟล์จากเว็บต้นแบบ</p>
+  </section>
 
-  <div class="header">🏠 PUN PROPERTY</div>
-
-  <div class="hero">
-    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
-  </div>
-
-  <div class="content">
-    <div>
-      <div class="title">ขายบ้านหรู สุขุมวิท</div>
-      <div class="subtitle">ใกล้ BTS เอกมัย</div>
-      <div class="price">15.9 ล้านบาท</div>
-
-      <div class="details">
-        <div>🛏️ 3 ห้องนอน</div>
-        <div>🛁 4 ห้องน้ำ</div>
-        <div>📍 60 ตารางวา</div>
-        <div>📐 320 ตร.ม.</div>
+  <section class="journey" aria-label="ฉากเลื่อนเพื่อยกตู้">
+    <div class="stage">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="copy">
+        <div class="step" id="step">01 / เข้าพื้นที่</div>
+        <h2 id="title">รถเข้า<br><em>ตำแหน่ง</em></h2>
+        <p id="desc">เลื่อนลง แล้วรถยกจะวิ่งเข้าฉากตามระยะที่เลื่อน</p>
       </div>
+      <div class="hud">
+        <span>FRAME</span>
+        <strong id="frame">000</strong>
+        <span id="progress">00%</span>
+      </div>
+      <div class="hint">SCROLL</div>
     </div>
+  </section>
 
-    <div class="gallery">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
-      <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e">
+  <section class="after">
+    <h2>เทคนิคเดียวกับคลิป แต่สร้างใหม่ได้</h2>
+    <div class="notes">
+      <article>
+        <h3>01 PIN</h3>
+        <p>ฉากค้างเต็มจอ ขณะที่หน้ายังเลื่อนต่อ ความยาวช่วงเลื่อนคือเวลาของฉาก</p>
+      </article>
+      <article>
+        <h3>02 SCRUB</h3>
+        <p>ตำแหน่งเลื่อนถูกแปลงเป็นเฟรม 0 ถึง 119 เลื่อนกลับแล้วภาพย้อนได้ทันที</p>
+      </article>
+      <article>
+        <h3>03 BEAT</h3>
+        <p>ข้อความเปลี่ยนตามช่วงความคืบหน้า ให้เรื่องยกของเดินไปพร้อมภาพ</p>
+      </article>
     </div>
-  </div>
+    <a class="back" href="listing.html">กลับไปหน้าประกาศบ้าน</a>
+  </section>
 
-  <!-- GOOGLE MAP (already working, no setup needed) -->
-  <div class="map">
-    <iframe 
-      src="https://maps.google.com/maps?q=Ekkamai%20Bangkok&t=&z=15&output=embed">
-    </iframe>
-  </div>
-
-  <div class="footer">
-    <div>💬 @punproperty</div>
-    <div>📞 095-XXX-XXX</div>
-  </div>
-
-</div>
-
+  <script src="js/journey.js"></script>
 </body>
 </html>
